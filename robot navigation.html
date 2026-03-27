@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robot Navigation Game</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+    }
+    #grid {
+        display: grid;
+        grid-template-columns: repeat(5, 60px);
+        grid-template-rows: repeat(5, 60px);
+        margin: 20px auto;
+        gap: 2px;
+    }
+    .cell {
+        width: 60px;
+        height: 60px;
+        border: 1px solid #333;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+    }
+    .robot {
+        background-color: lightgreen;
+    }
+    .goal {
+        background-color: gold;
+    }
+    button {
+        margin: 5px;
+        padding: 10px 15px;
+    }
+</style>
+</head>
+<body>
+
+<h1>Robot Navigation Game</h1>
+<div id="grid"></div>
+
+<div>
+    <button onclick="move('up')">Up</button>
+    <button onclick="move('down')">Down</button>
+    <button onclick="move('left')">Left</button>
+    <button onclick="move('right')">Right</button>
+</div>
+
+<p id="status">Reach the goal 🏁!</p>
+
+<script>
+const grid = document.getElementById('grid');
+const size = 5; // 5x5 grid
+let robotPos = {x:0, y:0}; // starting position
+const goalPos = {x:4, y:4}; // goal position
+
+// Create grid
+let cells = [];
+for(let r=0; r<size; r++){
+    for(let c=0; c<size; c++){
+        const cell = document.createElement('div');
+        cell.className = 'cell';
+        grid.appendChild(cell);
+        cells.push(cell);
+    }
+}
+
+// Update grid display
+function render(){
+    cells.forEach(cell => cell.className = 'cell'); // reset
+    const robotIndex = robotPos.y * size + robotPos.x;
+    const goalIndex = goalPos.y * size + goalPos.x;
+    cells[robotIndex].classList.add('robot');
+    cells[robotIndex].innerText = '🤖';
+    cells[goalIndex].classList.add('goal');
+    cells[goalIndex].innerText = '🏁';
+}
+
+// Move robot
+function move(direction){
+    if(direction === 'up' && robotPos.y > 0) robotPos.y--;
+    else if(direction === 'down' && robotPos.y < size-1) robotPos.y++;
+    else if(direction === 'left' && robotPos.x > 0) robotPos.x--;
+    else if(direction === 'right' && robotPos.x < size-1) robotPos.x++;
+    render();
+    checkGoal();
+}
+
+// Check if goal reached
+function checkGoal(){
+    if(robotPos.x === goalPos.x && robotPos.y === goalPos.y){
+        document.getElementById('status').innerText = "🎉 Goal reached! You win!";
+    }
+}
+
+// Initial render
+render();
+</script>
+
+</body>
+</html>
